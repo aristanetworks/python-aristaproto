@@ -45,19 +45,14 @@ test = [
 lint = [
     "pre-commit>=2.17,<5.0",
     "ruff==0.17.2",
-    "doc8==2.0.0",
-    "toml==0.10.2",
     "zizmor==1.31.1",
 ]
 dev = [
     { include-group = "compiler" },
     { include-group = "test" },
     { include-group = "lint" },
-    "asv>=0.4.2,<0.7.0",
     "bpython>=0.19,<0.27",
     "mypy>=1.11.2,<2.0.0",
-    "sphinx==7.4.7",
-    "sphinx-rtd-theme==3.1.0",
     "poethepoet>=0.9.0",
 ]
 
@@ -139,14 +134,6 @@ help = "Check that the source code is formatted"
 cmd = "ruff check --select I src tests"
 help = "Check that the imports are sorted"
 
-[tool.poe.tasks.docs]
-cmd = "sphinx-build docs docs/build"
-help = "Build the sphinx docs"
-
-[tool.poe.tasks.bench]
-shell = "asv run master^! && asv run HEAD^! && asv compare master HEAD"
-help = "Benchmark current commit vs. master branch"
-
 [tool.poe.tasks.clean]
 cmd = """
 rm -rf .asv .coverage .mypy_cache .pytest_cache
@@ -171,15 +158,6 @@ help = "Regenerate the types in aristaproto.lib.std.google"
 [tool.poe.tasks.full-test]
 cmd = "python -m tests.run_all"
 help = "Run tests with multiple pythons"
-
-[tool.doc8]
-paths = ["docs"]
-max_line_length = 88
-
-[tool.doc8.ignore_path_errors]
-"docs/migrating.rst" = [
-    "D001", # contains table which is longer than 88 characters long
-]
 
 [tool.coverage.run]
 omit = ["aristaproto/tests/*"]
