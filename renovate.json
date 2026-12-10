@@ -111,6 +111,13 @@
       "commitMessagePrefix": "CI: "
     },
     {
+      "description": "Group zizmor updates across Python environments and pre-commit",
+      "matchManagers": ["pep621", "pre-commit"],
+      "matchPackageNames": ["zizmor", "zizmorcore/zizmor-pre-commit"],
+      "groupName": "zizmor",
+      "groupSlug": "zizmor"
+    },
+    {
       "description": "Let uv enforce release age during lockfile maintenance",
       "matchUpdateTypes": [
         "lockFileMaintenance"
