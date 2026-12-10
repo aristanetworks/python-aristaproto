@@ -115,7 +115,7 @@
       "matchManagers": ["pep621", "pre-commit"],
       "matchPackageNames": ["zizmor", "zizmorcore/zizmor-pre-commit"],
       "groupName": "zizmor",
-      "groupSlug": "zizmor",
+      "groupSlug": "zizmor"
     },
     {
       "description": "Let uv enforce release age during lockfile maintenance",
