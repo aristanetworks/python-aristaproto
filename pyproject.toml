@@ -135,6 +135,7 @@ cmd = "ruff check --select I src tests"
 help = "Check that the imports are sorted"
 
 [tool.poe.tasks.clean]
+# Also remove legacy ASV caches from older checkouts.
 cmd = """
 rm -rf .asv .coverage .mypy_cache .pytest_cache
        dist aristaproto.egg-info **/__pycache__
