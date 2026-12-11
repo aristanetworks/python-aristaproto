@@ -17,12 +17,6 @@ repos:
         types_or: [python, pyi, jupyter]
         require_serial: true
         args: ["src", "tests"]
-      - id: doc8
-        name: doc8
-        entry: python -m doc8
-        language: system
-        files: \.rst$
-        require_serial: true
       - id: zizmor
         name: Check GitHub Actions with zizmor
         entry: zizmor

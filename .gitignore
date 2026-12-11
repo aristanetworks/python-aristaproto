@@ -15,6 +15,7 @@ output
 .DS_Store
 .tox
 .venv
+# Ignore legacy ASV caches from older checkouts.
 .asv
 venv
 .devcontainer

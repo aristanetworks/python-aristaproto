@@ -10,14 +10,6 @@ repos:
       - id: ruff-check
         args: ["src", "tests"]
 
-  - repo: https://github.com/PyCQA/doc8
-    rev: 2a7a5eef1de341fab48019faf3de8a64ac2ad900  # frozen: v2.0.0
-    hooks:
-      - id: doc8
-        language: python
-        additional_dependencies:
-          - toml==0.10.2
-
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
     rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8  # frozen: v1.33.1
     hooks:
