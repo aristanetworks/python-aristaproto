@@ -44,8 +44,8 @@ test = [
 # Match the pinned hooks in .pre-commit-config.yaml.
 lint = [
     "pre-commit>=2.17,<5.0",
-    "ruff==0.17.2",
-    "zizmor==1.31.1",
+    "ruff==0.17.6",
+    "zizmor==1.33.1",
 ]
 dev = [
     { include-group = "compiler" },
