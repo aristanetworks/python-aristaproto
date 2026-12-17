@@ -51,6 +51,7 @@ from aristaproto.lib.google.protobuf import (
     FieldDescriptorProtoType,
     FileDescriptorProto,
     MethodDescriptorProto,
+    ServiceDescriptorProto,
 )
 from aristaproto.lib.google.protobuf.compiler import CodeGeneratorRequest
 
@@ -259,7 +260,7 @@ class OutputTemplate:
 
     parent_request: PluginRequestCompiler
     package_proto_obj: FileDescriptorProto
-    input_files: list[str] = field(default_factory=list)
+    input_files: list[FileDescriptorProto] = field(default_factory=list)
     imports_end: set[str] = field(default_factory=set)
     datetime_imports: set[str] = field(default_factory=set)
     pydantic_imports: set[str] = field(default_factory=set)
@@ -694,7 +695,7 @@ class EnumDefinitionCompiler(MessageCompiler):
 class ServiceCompiler(ProtoContentBase):
     source_file: FileDescriptorProto
     parent: OutputTemplate = PLACEHOLDER
-    proto_obj: DescriptorProto = PLACEHOLDER
+    proto_obj: ServiceDescriptorProto = PLACEHOLDER
     path: list[int] = PLACEHOLDER
     methods: list["ServiceMethodCompiler"] = field(default_factory=list)
 

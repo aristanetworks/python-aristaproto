@@ -188,7 +188,7 @@ def _make_one_of_field_compiler(
 
 
 def read_protobuf_type(
-    item: DescriptorProto,
+    item: DescriptorProto | EnumDescriptorProto,
     path: list[int],
     source_file: "FileDescriptorProto",
     output_package: OutputTemplate,
