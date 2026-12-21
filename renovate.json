@@ -53,7 +53,7 @@
         "managerData.depGroup in ['dev', 'lint']"
       ],
       "constraints": {
-        "python": ">=3.11"
+        "python": ">=3.11,<4.0"
       }
     },
     {
