@@ -10,9 +10,6 @@
     "pep621",
     "pre-commit"
   ],
-  "pep621": {
-    "constraintsFiltering": "strict"
-  },
   "pre-commit": {
     "enabled": true
   },
@@ -56,7 +53,7 @@
         "managerData.depGroup in ['dev', 'lint']"
       ],
       "constraints": {
-        "python": ">=3.11,<4.0"
+        "python": ">=3.11"
       }
     },
     {
