@@ -108,7 +108,6 @@
       "matchPackageNames": ["ruff", "astral-sh/ruff-pre-commit"],
       "groupName": "Ruff",
       "groupSlug": "ruff",
-      "minimumGroupSize": 2,
       "commitMessagePrefix": "CI: "
     },
     {
