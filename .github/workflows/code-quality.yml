@@ -25,5 +25,7 @@ jobs:
         activate-environment: true
     - name: Install locked lint dependencies
       run: uv sync --locked --only-group lint --no-build
+    - name: Check Ruff version alignment
+      run: uv run --no-sync --no-build --only-group lint python tools/check_ruff_versions.py
     - name: Run pre-commit with locked tools
       run: uv run --no-sync --no-build --only-group lint pre-commit run --config .github/pre-commit-ci.yaml --show-diff-on-failure --color=always --all-files
