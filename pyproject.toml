@@ -10,7 +10,7 @@ license = "MIT"
 license-files = ["LICENSE.md"]
 dependencies = [
     "grpclib>=0.4.1,<0.5.0",
-    "python-dateutil>=2.8,<4.0",
+    "python-dateutil>=4,<4.1",
     "typing-extensions>=4.7.1,<5.0.0",
 ]
 
