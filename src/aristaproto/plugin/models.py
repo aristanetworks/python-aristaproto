@@ -600,8 +600,8 @@ class PydanticOneOfFieldCompiler(OneOfFieldCompiler):
 
 @dataclass
 class MapEntryCompiler(FieldCompiler):
-    py_k_type: type = PLACEHOLDER
-    py_v_type: type = PLACEHOLDER
+    py_k_type: str = PLACEHOLDER
+    py_v_type: str = PLACEHOLDER
     proto_k_type: str = PLACEHOLDER
     proto_v_type: str = PLACEHOLDER
 
