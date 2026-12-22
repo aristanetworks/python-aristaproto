@@ -10,9 +10,6 @@
     "pep621",
     "pre-commit"
   ],
-  "pep621": {
-    "constraintsFiltering": "strict"
-  },
   "pre-commit": {
     "enabled": true
   },
