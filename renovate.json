@@ -42,6 +42,19 @@
       "commitMessagePrefix": "CI(requirements): "
     },
     {
+      "description": "Preserve older test dependencies needed by supported Python versions",
+      "matchManagers": [
+        "pep621"
+      ],
+      "matchDepTypes": [
+        "dependency-groups"
+      ],
+      "matchJsonata": [
+        "managerData.depGroup = 'test'"
+      ],
+      "rangeStrategy": "widen"
+    },
+    {
       "description": "Use the Python 3.11 floor declared for the dev and lint groups",
       "matchManagers": [
         "pep621"
