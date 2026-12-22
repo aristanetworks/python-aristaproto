@@ -600,8 +600,9 @@ class PydanticOneOfFieldCompiler(OneOfFieldCompiler):
 
 @dataclass
 class MapEntryCompiler(FieldCompiler):
-    py_k_type: str = PLACEHOLDER
-    py_v_type: str = PLACEHOLDER
+    # These type names are derived from the nested map descriptor.
+    py_k_type: str = field(init=False)
+    py_v_type: str = field(init=False)
     proto_k_type: str = PLACEHOLDER
     proto_v_type: str = PLACEHOLDER
 
