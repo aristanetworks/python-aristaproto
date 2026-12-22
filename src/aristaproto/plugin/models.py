@@ -51,6 +51,7 @@ from aristaproto.lib.google.protobuf import (
     FieldDescriptorProtoType,
     FileDescriptorProto,
     MethodDescriptorProto,
+    ServiceDescriptorProto,
 )
 from aristaproto.lib.google.protobuf.compiler import CodeGeneratorRequest
 
@@ -259,7 +260,7 @@ class OutputTemplate:
 
     parent_request: PluginRequestCompiler
     package_proto_obj: FileDescriptorProto
-    input_files: list[str] = field(default_factory=list)
+    input_files: list[FileDescriptorProto] = field(default_factory=list)
     imports_end: set[str] = field(default_factory=set)
     datetime_imports: set[str] = field(default_factory=set)
     pydantic_imports: set[str] = field(default_factory=set)
@@ -599,8 +600,9 @@ class PydanticOneOfFieldCompiler(OneOfFieldCompiler):
 
 @dataclass
 class MapEntryCompiler(FieldCompiler):
-    py_k_type: type = PLACEHOLDER
-    py_v_type: type = PLACEHOLDER
+    # These type names are derived from the nested map descriptor.
+    py_k_type: str = field(init=False)
+    py_v_type: str = field(init=False)
     proto_k_type: str = PLACEHOLDER
     proto_v_type: str = PLACEHOLDER
 
@@ -694,7 +696,7 @@ class EnumDefinitionCompiler(MessageCompiler):
 class ServiceCompiler(ProtoContentBase):
     source_file: FileDescriptorProto
     parent: OutputTemplate = PLACEHOLDER
-    proto_obj: DescriptorProto = PLACEHOLDER
+    proto_obj: ServiceDescriptorProto = PLACEHOLDER
     path: list[int] = PLACEHOLDER
     methods: list["ServiceMethodCompiler"] = field(default_factory=list)
 
