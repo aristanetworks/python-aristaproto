@@ -196,7 +196,7 @@ class ProtoContentBase:
     typing_compiler: TypingCompiler
     path: list[int]
     comment_indent: int = 4
-    parent: Union["aristaproto.Message", "OutputTemplate"]
+    parent: Union["ProtoContentBase", "OutputTemplate"]
 
     __dataclass_fields__: dict[str, object]
 
