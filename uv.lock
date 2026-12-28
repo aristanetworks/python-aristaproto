@@ -99,7 +99,7 @@ requires-dist = [
     { name = "jinja2", marker = "extra == 'compiler'", specifier = ">=3.0.3" },
     { name = "python-dateutil", specifier = ">=2.8,<4.0" },
     { name = "ruff", marker = "extra == 'compiler'", specifier = ">=0.11.11" },
-    { name = "typing-extensions", specifier = ">=4.7.1,<5.0.0" },
+    { name = "typing-extensions", specifier = ">=4.14.0,<5.0.0" },
 ]
 provides-extras = ["compiler", "rust-codec"]
 
