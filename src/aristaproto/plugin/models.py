@@ -508,7 +508,7 @@ class FieldCompiler(MessageCompiler):
     def repeated(self) -> bool:
         return (
             self.proto_obj.label == FieldDescriptorProtoLabel.LABEL_REPEATED
-            and not is_map(self.proto_obj, self.parent)
+            and not is_map(self.proto_obj, self.parent.proto_obj)
         )
 
     @property
